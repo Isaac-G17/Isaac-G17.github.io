@@ -19,6 +19,13 @@ spring:
 server:
   port: ${PORT:8080}
 
+app:
+  auth:
+    enabled: ${ADMIN_AUTH_ENABLED:false}
+    username: ${ADMIN_USERNAME:}
+    password-hash: ${ADMIN_PASSWORD_HASH:}
+    jwt-secret: ${ADMIN_JWT_SECRET:}
+
 # Solo se expone /actuator/health, sin detalles internos.
 management:
   endpoints:
