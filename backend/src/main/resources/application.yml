@@ -19,6 +19,13 @@ spring:
 server:
   port: ${PORT:8080}
 
+app:
+  auth:
+    enabled: ${ADMIN_AUTH_ENABLED:false}
+    username: ${ADMIN_USERNAME:}
+    password-hash: ${ADMIN_PASSWORD_HASH:}
+    jwt-secret: ${ADMIN_JWT_SECRET:}
+
 # Solo se expone /actuator/health, sin detalles internos.
 management:
   endpoints:
@@ -28,3 +35,13 @@ management:
   endpoint:
     health:
       show-details: never
+
+# Documentación de la API: /v3/api-docs (JSON) y /swagger-ui.html (página interactiva).
+springdoc:
+  # Solo se documenta la API propia, no el health check de Actuator.
+  paths-to-match: /api/**
+  # Las respuestas correctas son JSON; sin esto Swagger las muestra como "*/*".
+  default-produces-media-type: application/json
+  swagger-ui:
+    # Dentro de cada sección: primero GET, luego POST, PUT y DELETE.
+    operations-sorter: method

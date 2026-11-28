@@ -126,6 +126,28 @@ Cambiar de proveedor es solo cambiar `app.storage.provider` en la configuración
 
 ---
 
+### Sesión del administrador
+
+El backend carga un único administrador al arrancar. Activa el módulo con
+`ADMIN_AUTH_ENABLED=true` y configura estas variables de entorno en el backend:
+
+| Variable | Valor |
+|---|---|
+| `ADMIN_USERNAME` | Nombre del administrador, de hasta 128 caracteres |
+| `ADMIN_PASSWORD_HASH` | Hash BCrypt completo de la contraseña, generado fuera de la aplicación |
+| `ADMIN_JWT_SECRET` | Clave de al menos 32 bytes aleatorios codificados en Base64 |
+
+`POST /api/auth/login` recibe un JSON con `username` y `password`. Con credenciales
+válidas devuelve `204` y establece la cookie `admin_session` durante 30 minutos.
+Con credenciales incorrectas devuelve `401`. Para cerrar sesión, envía un
+`POST /api/auth/logout` con el encabezado `Content-Type: application/json`. La respuesta
+`204` indica al navegador que elimine la cookie.
+
+La cookie tiene los atributos `HttpOnly`, `Secure` y `SameSite=Strict`. El navegador
+la envía por HTTPS a rutas bajo `/api/admin` cuando el panel y la API pertenecen al
+mismo sitio. Cerrar sesión elimina la cookie del navegador. La validez
+criptográfica del JWT emitido termina al vencer sus 30 minutos.
+
 ## 6. Tests por capa
 
 | Capa | Tipo de test | Herramientas |
